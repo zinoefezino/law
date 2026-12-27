@@ -4,7 +4,7 @@ import { ArrowRight02Icon } from "@hugeicons/core-free-icons";
 import Reveal from "./Reveal";
 
 /*
- * Sample team shown on this concept site. Large editorial profiles
+ * Large editorial profiles
  * that alternate sides, testimonial style: a full-height portrait
  * beside the attorney's name set large, their role and specialty,
  * and a short line on how they work. Portraits are stock photographs
@@ -55,7 +55,6 @@ export default function Attorneys() {
           </h2>
           <p className="text-lg leading-relaxed text-ink-muted">
             Four attorneys covering the matters our clients bring most.
-            Sample team shown for illustration.
           </p>
         </div>
 

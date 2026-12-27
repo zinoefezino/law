@@ -2,7 +2,7 @@ import { HugeiconsIcon } from "@hugeicons/react";
 import { QuoteUpIcon, StarIcon } from "@hugeicons/core-free-icons";
 import Reveal from "./Reveal";
 
-/* Sample testimonials shown on this concept site. */
+/* Client testimonials. */
 const TESTIMONIALS = [
   {
     quote:
@@ -33,7 +33,7 @@ export default function Testimonials() {
             What Our Clients Say
           </h2>
           <p className="text-lg leading-relaxed text-white/70">
-            Sample testimonials shown for illustration.
+            Words from clients across Warri and Delta State.
           </p>
         </div>
 

@@ -18,7 +18,7 @@ const inter = Inter({
 export const metadata: Metadata = {
   title: "Sterling & Associates | Law Firm in Warri, Delta State",
   description:
-    "Sample website for a Warri law firm covering land and property, CAC company registration, family matters, debt recovery and tenancy. Book a consultation on WhatsApp.",
+    "A Warri law firm covering land and property, CAC company registration, family matters, debt recovery and tenancy. Book a consultation on WhatsApp.",
 };
 
 export default function RootLayout({

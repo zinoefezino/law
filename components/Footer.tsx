@@ -30,26 +30,13 @@ const PRACTICE_LINKS = [
 ];
 
 /*
- * Footer over the courtroom photograph under a deep navy overlay,
- * closing with the firm name set at display size. Links, contact
- * details and the sample credit stay readable above it.
+ * Plain navy footer. The courtroom photograph sits only behind the
+ * firm name strip at the very bottom, under the copyright row.
  */
 export default function Footer() {
   return (
-    <footer className="relative overflow-hidden px-6 pt-16 pb-24 text-white/75 md:pb-8">
-      <Image
-        src="/hero.jpg"
-        alt=""
-        fill
-        sizes="100vw"
-        quality={60}
-        loading="lazy"
-        className="object-cover"
-      />
-      <div className="absolute inset-0 bg-navy-950/92" />
-      <div className="absolute inset-0 bg-linear-to-b from-navy-950/60 via-transparent to-navy-950/80" />
-
-      <div className="relative mx-auto mb-16 grid max-w-7xl grid-cols-1 gap-12 md:grid-cols-4">
+    <footer className="bg-navy-950 text-white/75">
+      <div className="mx-auto grid max-w-7xl grid-cols-1 gap-12 px-6 pt-16 md:grid-cols-4">
         <div>
           <p className="mb-4 text-xl font-semibold text-white">
             Sterling &amp; Associates
@@ -109,10 +96,7 @@ export default function Footer() {
                 size={18}
                 className="mt-0.5 shrink-0 text-gold-400"
               />
-              <span>
-                {OFFICE_ADDRESS}
-                <span className="block text-white/50">Sample address</span>
-              </span>
+              <span>{OFFICE_ADDRESS}</span>
             </li>
             <li className="flex items-center gap-3">
               <HugeiconsIcon
@@ -128,27 +112,40 @@ export default function Footer() {
         </div>
       </div>
 
-      <p
-        aria-hidden="true"
-        className="relative mx-auto max-w-7xl text-center font-serif text-[clamp(3.25rem,14.5vw,12.5rem)] leading-[0.92] font-semibold tracking-[-0.01em] whitespace-nowrap text-white"
-      >
-        <span className="block">Sterling &amp;</span>
-        <span className="block">Associates</span>
-      </p>
-
-      <div className="relative mx-auto mt-12 flex max-w-7xl flex-col items-center justify-between gap-4 border-t border-white/15 pt-6 text-xs text-white/60 md:flex-row">
+      <div className="mx-auto mt-16 flex max-w-7xl flex-col items-center justify-between gap-4 border-t border-white/15 px-6 pt-6 pb-10 text-xs text-white/60 md:flex-row">
         <p>
           © {new Date().getFullYear()} Sterling &amp; Associates. All rights
           reserved.
         </p>
         <p>
-          Sample website by{" "}
+          Website by{" "}
           <a
             href="https://www.zeewebstudio.com/samples"
             className="font-medium text-white/80 underline underline-offset-2 hover:text-gold-400"
           >
             Zee Web Studio
           </a>
+        </p>
+      </div>
+
+      <div className="relative overflow-hidden">
+        <Image
+          src="/hero.jpg"
+          alt=""
+          fill
+          sizes="100vw"
+          quality={60}
+          loading="lazy"
+          className="object-cover"
+        />
+        <div className="absolute inset-0 bg-navy-950/85" />
+        <div className="absolute inset-0 bg-linear-to-b from-navy-950/70 via-transparent to-navy-950/80" />
+        <p
+          aria-hidden="true"
+          className="relative mx-auto max-w-7xl px-6 py-12 pb-24 text-center font-serif text-[clamp(3.25rem,14.5vw,12.5rem)] leading-[0.92] font-semibold tracking-[-0.01em] whitespace-nowrap text-white md:py-16"
+        >
+          <span className="block">Sterling &amp;</span>
+          <span className="block">Associates</span>
         </p>
       </div>
     </footer>

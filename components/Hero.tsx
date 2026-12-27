@@ -1,13 +1,17 @@
 import Image from "next/image";
 import { HugeiconsIcon } from "@hugeicons/react";
-import { ArrowRight02Icon } from "@hugeicons/core-free-icons";
-import { CONSULTATION_FEE } from "./site";
+import { ArrowRight02Icon, Calendar03Icon } from "@hugeicons/core-free-icons";
 
+/*
+ * Hero kept deliberately spare: one short headline, one short line of
+ * subcopy and two buttons over the courtroom photograph. The sample
+ * consultation fee lives in the sections below, not here.
+ */
 export default function Hero() {
   return (
     <section
       id="home"
-      className="relative flex min-h-[92svh] w-full scroll-mt-24 items-center overflow-hidden"
+      className="relative flex min-h-[88svh] w-full scroll-mt-24 items-center overflow-hidden"
     >
       <Image
         src="/hero.jpg"
@@ -19,38 +23,39 @@ export default function Hero() {
         quality={70}
         className="object-cover"
       />
-      <div className="absolute inset-0 bg-linear-to-r from-navy-950/90 via-navy-950/70 to-navy-950/30" />
+      <div className="absolute inset-0 bg-linear-to-r from-navy-950/90 via-navy-950/65 to-navy-950/25" />
 
-      <div className="relative z-10 mx-auto w-full max-w-7xl px-6 py-24">
-        <div className="max-w-xl">
-          <h1 className="mb-6 text-4xl leading-tight font-semibold text-white md:text-5xl lg:text-6xl">
-            Clear legal help for land, business and family matters in Warri
+      <div className="relative z-10 mx-auto w-full max-w-7xl px-6 py-28 md:py-36">
+        <div className="max-w-2xl">
+          <h1 className="text-5xl leading-[1.05] font-semibold text-white md:text-6xl lg:text-7xl">
+            Clear legal help, close to home.
           </h1>
-          <p className="mb-8 text-lg leading-relaxed text-white/80">
-            Sterling &amp; Associates helps individuals, families and
-            businesses across Delta State with property documents, company
-            registration, tenancy issues and debt recovery, explained in
-            plain language from the first meeting.
+          <p className="mt-7 max-w-lg text-lg leading-relaxed text-white/80 md:text-xl">
+            Land, business and family matters in Warri, explained in plain
+            language.
           </p>
-          <div className="flex flex-wrap gap-4">
+          <div className="mt-11 flex flex-wrap gap-4">
             <a
               href="#contact"
-              className="flex items-center gap-2 rounded-full border border-gold-500 bg-gold-500 px-7 py-3.5 font-medium text-navy-950 transition-colors hover:border-gold-400 hover:bg-gold-400"
+              className="flex items-center gap-3 rounded-full border border-gold-500 bg-gold-500 py-2 pr-7 pl-2 font-medium text-navy-950 transition-colors hover:border-gold-400 hover:bg-gold-400"
             >
+              <span className="flex h-10 w-10 items-center justify-center rounded-full bg-navy-950 text-gold-400">
+                <HugeiconsIcon icon={Calendar03Icon} size={18} />
+              </span>
               Book a Consultation
-              <HugeiconsIcon icon={ArrowRight02Icon} size={18} />
             </a>
             <a
               href="#practice-areas"
-              className="flex items-center gap-2 rounded-full border border-white/40 bg-transparent px-7 py-3.5 font-medium text-white transition-colors hover:bg-white/10"
+              className="group flex items-center gap-2.5 rounded-full border border-white/40 bg-transparent px-7 py-3.5 font-medium text-white transition-colors hover:bg-white/10"
             >
               Our Practice Areas
+              <HugeiconsIcon
+                icon={ArrowRight02Icon}
+                size={18}
+                className="text-gold-400 transition-transform group-hover:translate-x-0.5"
+              />
             </a>
           </div>
-          <p className="mt-6 text-sm text-white/70">
-            Sample consultation fee {CONSULTATION_FEE} for a 45 minute
-            session, in person or on a call.
-          </p>
         </div>
       </div>
     </section>

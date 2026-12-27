@@ -7,6 +7,7 @@ import {
   Menu01Icon,
   Cancel01Icon,
   ArrowDown01Icon,
+  Calendar03Icon,
   Location01Icon,
 } from "@hugeicons/core-free-icons";
 import { PHONE_DISPLAY, PHONE_HREF } from "./site";
@@ -85,8 +86,13 @@ export default function Header() {
           <div className="hidden items-center gap-4 lg:flex">
             <a
               href="#contact"
-              className="rounded-full border border-navy-900 bg-navy-900 px-5 py-2.5 text-sm font-medium text-white transition-colors hover:border-navy-800 hover:bg-navy-800"
+              className="flex items-center gap-2 rounded-full border border-navy-900 bg-navy-900 px-5 py-2.5 text-sm font-medium text-white transition-colors hover:border-navy-800 hover:bg-navy-800"
             >
+              <HugeiconsIcon
+                icon={Calendar03Icon}
+                size={16}
+                className="text-gold-400"
+              />
               Book a Consultation
             </a>
           </div>
@@ -150,8 +156,13 @@ export default function Header() {
             <a
               href="#contact"
               onClick={() => setMobileOpen(false)}
-              className="block rounded-full border border-navy-900 bg-navy-900 px-5 py-3.5 text-center font-medium text-white"
+              className="flex items-center justify-center gap-2 rounded-full border border-navy-900 bg-navy-900 px-5 py-3.5 font-medium text-white"
             >
+              <HugeiconsIcon
+                icon={Calendar03Icon}
+                size={18}
+                className="text-gold-400"
+              />
               Book a Consultation
             </a>
           </div>

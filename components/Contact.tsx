@@ -202,7 +202,11 @@ export default function Contact() {
                 type="submit"
                 className="flex w-full items-center justify-center gap-2 rounded-full border border-navy-900 bg-navy-900 px-7 py-3.5 font-medium text-white transition-colors hover:border-navy-800 hover:bg-navy-800"
               >
-                <HugeiconsIcon icon={WhatsappIcon} size={20} />
+                <HugeiconsIcon
+                  icon={WhatsappIcon}
+                  size={20}
+                  className="text-gold-400"
+                />
                 Send on WhatsApp
               </button>
               <p className="text-center text-sm text-ink-muted">

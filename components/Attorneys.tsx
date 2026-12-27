@@ -1,11 +1,14 @@
 import Image from "next/image";
+import { HugeiconsIcon } from "@hugeicons/react";
+import { ArrowRight02Icon } from "@hugeicons/core-free-icons";
 import Reveal from "./Reveal";
 
 /*
- * Sample team shown on this concept site. Horizontal profiles (small
- * portrait beside the words) instead of the four-column portrait grid
- * the other samples use, so the faces sit quieter and the small
- * delivered image sizes stay tiny. Only the portraits are animated.
+ * Sample team shown on this concept site. Large editorial profiles
+ * that alternate sides, testimonial style: a full-height portrait
+ * beside the attorney's name set large, their role and specialty,
+ * and a short line on how they work. Portraits are stock photographs
+ * shown for illustration. Only the photographs are animated.
  */
 const ATTORNEYS = [
   {
@@ -14,7 +17,7 @@ const ATTORNEYS = [
     specialty: "Land and Property",
     bio: "Checks title documents before clients pay, and perfects title after they do.",
     image: "/lawyer1.jpg",
-    objectPosition: "50% 20%",
+    objectPosition: "50% 22%",
   },
   {
     name: "Barr. Tega Ovwigho",
@@ -22,7 +25,7 @@ const ATTORNEYS = [
     specialty: "Company Registration and Contracts",
     bio: "Registers companies with the CAC and drafts the agreements behind them.",
     image: "/lawyer2.jpg",
-    objectPosition: "68% 20%",
+    objectPosition: "72% 18%",
   },
   {
     name: "Barr. Ibrahim Musa",
@@ -30,7 +33,7 @@ const ATTORNEYS = [
     specialty: "Debt Recovery",
     bio: "Starts with a demand letter and negotiation; goes to court when that fails.",
     image: "/lawyer4.jpg",
-    objectPosition: "50% 15%",
+    objectPosition: "50% 92%",
   },
   {
     name: "Barr. Segun Adeyemi",
@@ -38,7 +41,7 @@ const ATTORNEYS = [
     specialty: "Family Law and Tenancy Matters",
     bio: "Handles custody, maintenance and tenancy disputes with a steady hand.",
     image: "/lawyer3.jpg",
-    objectPosition: "68% 25%",
+    objectPosition: "74% 35%",
   },
 ];
 
@@ -46,7 +49,7 @@ export default function Attorneys() {
   return (
     <section id="attorneys" className="scroll-mt-24 px-6 py-20 md:py-28">
       <div className="mx-auto max-w-7xl">
-        <div className="mb-14 max-w-2xl">
+        <div className="mb-16 max-w-2xl md:mb-20">
           <h2 className="mb-4 text-3xl font-semibold text-navy-900 md:text-4xl">
             Meet Our Attorneys
           </h2>
@@ -56,42 +59,67 @@ export default function Attorneys() {
           </p>
         </div>
 
-        <div className="grid grid-cols-1 gap-x-14 gap-y-10 lg:grid-cols-2">
-          {ATTORNEYS.map((attorney, index) => (
-            <div
-              key={attorney.name}
-              className="group flex items-start gap-5 border-t border-black/10 pt-8 sm:gap-7"
-            >
-              <Reveal delay={index * 80} className="shrink-0">
-                <div className="relative aspect-[3/4] w-24 overflow-hidden rounded-xl sm:w-32">
-                  <Image
-                    src={attorney.image}
-                    alt={attorney.name}
-                    fill
-                    sizes="(max-width: 640px) 96px, 128px"
-                    quality={65}
-                    loading="lazy"
-                    style={{ objectPosition: attorney.objectPosition }}
-                    className="object-cover grayscale transition-all duration-700 ease-out group-hover:scale-[1.04] group-hover:grayscale-0"
-                  />
+        <div className="space-y-20 md:space-y-28">
+          {ATTORNEYS.map((attorney, index) => {
+            const flipped = index % 2 === 1;
+            return (
+              <article
+                key={attorney.name}
+                className="grid grid-cols-1 items-center gap-8 md:gap-12 lg:grid-cols-12 lg:gap-16"
+              >
+                <Reveal
+                  className={`lg:col-span-6 ${flipped ? "lg:order-2" : ""}`}
+                >
+                  <div className="group relative aspect-[4/5] overflow-hidden rounded-3xl">
+                    <Image
+                      src={attorney.image}
+                      alt={attorney.name}
+                      fill
+                      sizes="(max-width: 1024px) 100vw, 50vw"
+                      quality={70}
+                      loading="lazy"
+                      style={{ objectPosition: attorney.objectPosition }}
+                      className="object-cover transition-transform duration-700 ease-out group-hover:scale-[1.03]"
+                    />
+                  </div>
+                </Reveal>
+
+                <div
+                  className={`lg:col-span-5 ${
+                    flipped ? "lg:order-1 lg:col-start-2" : "lg:col-start-8"
+                  }`}
+                >
+                  <h3 className="text-4xl leading-tight font-semibold text-navy-900 md:text-5xl">
+                    {attorney.name}
+                  </h3>
+                  <p className="mt-4 font-semibold text-gold-600">
+                    {attorney.title}
+                    <span aria-hidden="true" className="mx-2 text-ink-muted/50">
+                      ·
+                    </span>
+                    <span className="font-medium text-ink">
+                      {attorney.specialty}
+                    </span>
+                  </p>
+                  <p className="mt-6 font-serif text-2xl leading-snug text-ink-muted">
+                    &ldquo;{attorney.bio}&rdquo;
+                  </p>
+                  <a
+                    href="#contact"
+                    aria-label={`Book a consultation about ${attorney.specialty}`}
+                    className="group mt-8 inline-flex items-center gap-2.5 rounded-full border border-navy-900/20 bg-transparent px-6 py-3 font-medium text-navy-900 transition-colors hover:border-navy-900 hover:bg-navy-900 hover:text-white"
+                  >
+                    Book a Consultation
+                    <HugeiconsIcon
+                      icon={ArrowRight02Icon}
+                      size={17}
+                      className="text-gold-600 transition-transform group-hover:translate-x-0.5 group-hover:text-gold-400"
+                    />
+                  </a>
                 </div>
-              </Reveal>
-              <div className="min-w-0 pt-1">
-                <h3 className="text-xl font-semibold text-navy-900">
-                  {attorney.name}
-                </h3>
-                <p className="mt-1 text-sm font-semibold tracking-wide text-gold-600 uppercase">
-                  {attorney.title}
-                </p>
-                <p className="mt-2 font-medium text-ink">
-                  {attorney.specialty}
-                </p>
-                <p className="mt-1 leading-relaxed text-ink-muted">
-                  {attorney.bio}
-                </p>
-              </div>
-            </div>
-          ))}
+              </article>
+            );
+          })}
         </div>
       </div>
     </section>

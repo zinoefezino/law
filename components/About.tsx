@@ -2,8 +2,8 @@ import Image from "next/image";
 import Reveal from "./Reveal";
 
 /*
- * Reasons set as ruled editorial entries with serif numerals rather
- * than a tick checklist. Sample figures from the old stats strip are
+ * Reasons set as ruled editorial entries rather than a tick
+ * checklist. Sample figures from the old stats strip are
  * kept here as one labelled prose line.
  */
 const REASONS = [
@@ -68,12 +68,10 @@ export default function About() {
           </p>
 
           <div className="grid grid-cols-1 gap-x-10 gap-y-8 sm:grid-cols-2">
-            {REASONS.map((reason, index) => (
+            {REASONS.map((reason) => (
               <div key={reason.title} className="border-t border-black/10 pt-5">
-                <span className="font-serif text-base text-gold-600">
-                  {String(index + 1).padStart(2, "0")}
-                </span>
-                <h3 className="mt-2 mb-1 font-semibold text-navy-900">
+                <span aria-hidden="true" className="block h-0.5 w-8 bg-gold-500" />
+                <h3 className="mt-3 mb-1 font-semibold text-navy-900">
                   {reason.title}
                 </h3>
                 <p className="leading-relaxed text-ink-muted">

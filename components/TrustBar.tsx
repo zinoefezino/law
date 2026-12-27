@@ -1,6 +1,9 @@
 import Image from "next/image";
 import { HugeiconsIcon } from "@hugeicons/react";
-import { ArrowRight02Icon } from "@hugeicons/core-free-icons";
+import {
+  ArrowRight02Icon,
+  Call02Icon,
+} from "@hugeicons/core-free-icons";
 import Reveal from "./Reveal";
 import { CONSULTATION_FEE, PHONE_DISPLAY, PHONE_HREF } from "./site";
 
@@ -8,7 +11,7 @@ import { CONSULTATION_FEE, PHONE_DISPLAY, PHONE_HREF } from "./site";
  * Second section: a split consultation panel, deliberately unlike the
  * other samples (no centred stats strip, no tick checklist, no
  * overlapping icon card). Left is a quiet library photograph, right is
- * how a first consultation runs, set as numbered editorial rows. Only
+ * how a first consultation runs, set as ruled editorial rows. Only
  * the image is animated (Reveal + slow hover scale); text stays still.
  * The sample figures that used to sit here now live in About as prose.
  */
@@ -58,12 +61,6 @@ export default function TrustBar() {
         </Reveal>
 
         <div className="flex flex-col justify-center lg:col-span-7">
-          <div className="mb-5 flex items-center gap-3">
-            <span aria-hidden="true" className="h-px w-10 bg-gold-500" />
-            <span className="text-sm font-semibold tracking-wide text-gold-600 uppercase">
-              First consultation
-            </span>
-          </div>
           <h2 className="mb-4 max-w-xl text-3xl font-semibold text-navy-900 md:text-4xl">
             Most matters start with one clear conversation
           </h2>
@@ -73,15 +70,16 @@ export default function TrustBar() {
             what you have and we will tell you where you stand.
           </p>
 
-          <ol className="border-t border-black/10">
-            {STEPS.map((step, index) => (
-              <li
+          <div className="border-t border-black/10">
+            {STEPS.map((step) => (
+              <div
                 key={step.title}
-                className="grid grid-cols-[3rem_1fr] gap-2 border-b border-black/10 py-5 sm:grid-cols-[4rem_1fr]"
+                className="grid grid-cols-[2rem_1fr] gap-2 border-b border-black/10 py-5 sm:grid-cols-[3rem_1fr]"
               >
-                <span className="font-serif text-xl text-gold-600">
-                  {String(index + 1).padStart(2, "0")}
-                </span>
+                <span
+                  aria-hidden="true"
+                  className="mt-3 h-px w-6 bg-gold-500 sm:w-8"
+                />
                 <div>
                   <h3 className="mb-1 text-lg font-semibold text-navy-900">
                     {step.title}
@@ -90,9 +88,9 @@ export default function TrustBar() {
                     {step.description}
                   </p>
                 </div>
-              </li>
+              </div>
             ))}
-          </ol>
+          </div>
 
           <div className="mt-8 flex flex-wrap items-center gap-x-6 gap-y-4">
             <a
@@ -100,12 +98,21 @@ export default function TrustBar() {
               className="flex items-center gap-2 rounded-full border border-navy-900 bg-navy-900 px-7 py-3.5 font-medium text-white transition-colors hover:border-navy-800 hover:bg-navy-800"
             >
               Book a Consultation
-              <HugeiconsIcon icon={ArrowRight02Icon} size={18} />
+              <HugeiconsIcon
+                icon={ArrowRight02Icon}
+                size={18}
+                className="text-gold-400"
+              />
             </a>
             <a
               href={PHONE_HREF}
-              className="font-medium text-navy-900 underline decoration-gold-500 decoration-2 underline-offset-4 hover:text-gold-600"
+              className="flex items-center gap-2 font-medium text-navy-900 underline decoration-gold-500 decoration-2 underline-offset-4 hover:text-gold-600"
             >
+              <HugeiconsIcon
+                icon={Call02Icon}
+                size={18}
+                className="text-gold-600"
+              />
               Or call {PHONE_DISPLAY}
             </a>
           </div>

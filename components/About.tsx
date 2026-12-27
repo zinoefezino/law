@@ -3,8 +3,8 @@ import Reveal from "./Reveal";
 
 /*
  * Reasons set as ruled editorial entries rather than a tick
- * checklist. Sample figures from the old stats strip are
- * kept here as one labelled prose line.
+ * checklist. The figures from the old stats strip are
+ * kept here as one prose line.
  */
 const REASONS = [
   {
@@ -62,7 +62,7 @@ export default function About() {
             matter gets attention, not a queue number.
           </p>
           <p className="mb-10 border-l-2 border-gold-500 pl-4 leading-relaxed text-ink-muted">
-            Sample figures: 150+ client matters handled, including 80+
+            150+ client matters handled, including 80+
             CAC registrations and 60+ property transactions, by a team
             of four attorneys.
           </p>

@@ -9,11 +9,11 @@ import { CONSULTATION_FEE, PHONE_DISPLAY, PHONE_HREF } from "./site";
 
 /*
  * Second section: a split consultation panel, deliberately unlike the
- * other samples (no centred stats strip, no tick checklist, no
+ * other sites (no centred stats strip, no tick checklist, no
  * overlapping icon card). Left is a quiet library photograph, right is
  * how a first consultation runs, set as ruled editorial rows. Only
  * the image is animated (Reveal + slow hover scale); text stays still.
- * The sample figures that used to sit here now live in About as prose.
+ * The figures that used to sit here now live in About as prose.
  */
 const STEPS = [
   {
@@ -24,7 +24,7 @@ const STEPS = [
   {
     title: "Meet your attorney",
     description:
-      "Forty-five minutes at our Warri office or on a call, with the attorney who would handle your matter, not a call centre.",
+      "45 minutes at our Warri office or on a call, with the attorney who would handle your matter, not a call centre.",
   },
   {
     title: "Leave knowing your options",
@@ -50,7 +50,7 @@ export default function TrustBar() {
             />
             <div className="absolute inset-x-0 bottom-0 bg-linear-to-t from-navy-950/70 to-transparent p-6 pt-16">
               <p className="text-sm font-medium text-white">
-                Sample consultation {CONSULTATION_FEE} · 45 minutes
+                Consultation {CONSULTATION_FEE} · 45 minutes
               </p>
               <p className="text-sm text-white/70">
                 In person in Warri, or on a call from anywhere in Delta

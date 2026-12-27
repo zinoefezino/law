@@ -4,7 +4,7 @@ import { ArrowRight02Icon, Calendar03Icon } from "@hugeicons/core-free-icons";
 
 /*
  * Hero kept deliberately spare: one short headline, one short line of
- * subcopy and two buttons over the courtroom photograph. The sample
+ * subcopy and two buttons over the courtroom photograph. The
  * consultation fee lives in the sections below, not here.
  */
 export default function Hero() {

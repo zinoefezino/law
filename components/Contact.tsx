@@ -49,7 +49,7 @@ export default function Contact() {
     ];
     if (preferred.trim()) lines.push(`Preferred time: ${preferred.trim()}`);
     if (details.trim()) lines.push("", details.trim());
-    lines.push("", `Sample consultation fee noted: ${CONSULTATION_FEE}.`);
+    lines.push("", `Consultation fee noted: ${CONSULTATION_FEE}.`);
     window.open(whatsappLink(lines.join("\n")), "_blank", "noopener,noreferrer");
   }
 
@@ -62,8 +62,8 @@ export default function Contact() {
           </h2>
           <p className="mb-8 text-lg leading-relaxed text-ink-muted">
             Tell us a little about your matter and we will confirm a time
-            on WhatsApp. A 45 minute consultation is {CONSULTATION_FEE} on
-            this sample site, in person at our Warri office or on a call.
+            on WhatsApp. A 45 minute consultation is {CONSULTATION_FEE},
+            in person at our Warri office or on a call.
           </p>
 
           <ul className="mb-10 space-y-5">
@@ -75,7 +75,6 @@ export default function Contact() {
               />
               <span className="text-ink-muted">
                 {OFFICE_ADDRESS}
-                <span className="block text-sm">Sample address</span>
               </span>
             </li>
             <li className="flex items-center gap-3">

@@ -35,7 +35,7 @@ export default function CTABanner() {
 
         <div className="mt-12 flex flex-col gap-8 border-t border-white/15 pt-10 md:flex-row md:items-center md:justify-between">
           <p className="leading-relaxed text-white/70">
-            Sample consultation {CONSULTATION_FEE} · 45 minutes
+            Consultation {CONSULTATION_FEE} · 45 minutes
             <span className="block">
               In person in Warri, or on a call from anywhere in Delta State.
             </span>

@@ -1,33 +1,27 @@
 "use client";
 
 import { useState, useEffect } from "react";
-import Link from "next/link";
 import { HugeiconsIcon } from "@hugeicons/react";
 import {
   Call02Icon,
   Menu01Icon,
   Cancel01Icon,
   ArrowDown01Icon,
+  Location01Icon,
 } from "@hugeicons/core-free-icons";
+import { PHONE_DISPLAY, PHONE_HREF } from "./site";
 
+/* One page site: every link is an anchor to a section on this page. */
 const NAV_LINKS = [
-  { label: "Home", href: "/" },
-  { label: "About", href: "/about" },
-  { label: "Practice Areas", href: "/practice-areas" },
-  { label: "Attorneys", href: "/attorneys" },
-  { label: "Case Results", href: "/case-results" },
-  { label: "Contact", href: "/contact" },
+  { label: "Home", href: "#home" },
+  { label: "Practice Areas", href: "#practice-areas" },
+  { label: "About", href: "#about" },
+  { label: "Our Attorneys", href: "#attorneys" },
+  { label: "Contact", href: "#contact" },
 ];
 
 export default function Header() {
-  const [scrolled, setScrolled] = useState(false);
   const [mobileOpen, setMobileOpen] = useState(false);
-
-  useEffect(() => {
-    const onScroll = () => setScrolled(window.scrollY > 8);
-    window.addEventListener("scroll", onScroll);
-    return () => window.removeEventListener("scroll", onScroll);
-  }, []);
 
   useEffect(() => {
     document.body.style.overflow = mobileOpen ? "hidden" : "";
@@ -38,69 +32,68 @@ export default function Header() {
 
   return (
     <>
+      {/* Sample bar: slim, static (scrolls away; only the header below
+          is sticky). One line at 360px, no wrapping. */}
+      <a
+        href="https://www.zeewebstudio.com/samples"
+        className="block w-full max-w-full overflow-hidden bg-navy-950 px-4 py-1.5 text-center text-[13px] leading-5 whitespace-nowrap text-white transition-colors hover:bg-navy-800"
+      >
+        Sample website by{" "}
+        <span className="font-semibold underline underline-offset-2">
+          Zee Web Studio
+        </span>
+      </a>
+
       {/* Utility bar */}
-      <div className="hidden md:block bg-navy-950 text-white text-sm">
-        <div className="max-w-7xl mx-auto px-6 flex items-center justify-between h-10">
+      <div className="hidden bg-navy-900 text-sm text-white md:block">
+        <div className="mx-auto flex h-10 max-w-7xl items-center justify-between px-6">
+          <span className="flex items-center gap-2">
+            <HugeiconsIcon icon={Location01Icon} size={16} />
+            <span>Warri, Delta State</span>
+          </span>
           <a
-            href="tel:+18005551234"
-            className="flex items-center gap-2 hover:text-gold-400 transition-colors"
+            href={PHONE_HREF}
+            className="flex items-center gap-2 transition-colors hover:text-gold-400"
           >
             <HugeiconsIcon icon={Call02Icon} size={16} />
-            <span>(800) 555-1234</span>
+            <span>{PHONE_DISPLAY}</span>
           </a>
-          <Link
-            href="/contact"
-            className="hover:text-gold-400 transition-colors"
-          >
-            Free Consultation
-          </Link>
         </div>
       </div>
 
       {/* Primary nav */}
-      <header
-        className={`sticky top-0 z-50 bg-white transition-shadow ${
-          scrolled ? "" : "shadow-none"
-        }`}
-      >
-        <div className="max-w-7xl mx-auto px-6 h-20 flex items-center justify-between">
-          <Link href="/" className="flex items-center gap-2 shrink-0">
-            <span className="font-semibold text-xl text-navy-900 tracking-tight">
-              Sterling <span className="text-gold-500">&</span> Associates
+      <header className="sticky top-0 z-50 w-full border-b border-black/5 bg-white">
+        <div className="mx-auto flex h-20 max-w-7xl items-center justify-between px-6">
+          <a href="#home" className="flex shrink-0 items-center gap-2">
+            <span className="text-lg font-semibold tracking-tight text-navy-900 sm:text-xl">
+              Sterling &amp; Associates
             </span>
-          </Link>
+          </a>
 
-          <nav className="hidden lg:flex items-center gap-8">
+          <nav className="hidden items-center gap-8 lg:flex">
             {NAV_LINKS.map((link) => (
-              <Link
+              <a
                 key={link.href}
                 href={link.href}
-                className="text-ink-muted hover:text-navy-900 font-medium text-sm transition-colors"
+                className="text-sm font-medium text-ink-muted transition-colors hover:text-navy-900"
               >
                 {link.label}
-              </Link>
+              </a>
             ))}
           </nav>
 
-          <div className="hidden lg:flex items-center gap-4">
+          <div className="hidden items-center gap-4 lg:flex">
             <a
-              href="tel:+18005551234"
-              className="flex items-center gap-2 text-navy-900 font-medium text-sm"
-            >
-              <HugeiconsIcon icon={Call02Icon} size={18} />
-              (800) 555-1234
-            </a>
-            <Link
-              href="/contact"
-              className="bg-navy-900 text-white px-5 py-2.5 rounded-full text-sm font-medium hover:bg-navy-800 transition-colors"
+              href="#contact"
+              className="rounded-full border border-navy-900 bg-navy-900 px-5 py-2.5 text-sm font-medium text-white transition-colors hover:border-navy-800 hover:bg-navy-800"
             >
               Book a Consultation
-            </Link>
+            </a>
           </div>
 
           <button
             onClick={() => setMobileOpen(true)}
-            className="lg:hidden text-navy-900"
+            className="text-navy-900 lg:hidden"
             aria-label="Open menu"
           >
             <HugeiconsIcon icon={Menu01Icon} size={28} />
@@ -108,15 +101,15 @@ export default function Header() {
         </div>
       </header>
 
-      {/* Mobile full-screen overlay */}
+      {/* Mobile full screen overlay */}
       <div
-        className={`fixed inset-0 z-60 bg-white transition-transform duration-300 lg:hidden ${
+        className={`fixed inset-0 z-[60] bg-white transition-transform duration-300 lg:hidden ${
           mobileOpen ? "translate-x-0" : "translate-x-full"
         }`}
       >
-        <div className="flex items-center justify-between px-6 h-20 border-b border-black/5">
-          <span className="font-semibold text-xl text-navy-900">
-            Sterling <span className="text-gold-500">&</span> Associates
+        <div className="flex h-20 items-center justify-between border-b border-black/5 px-6">
+          <span className="text-lg font-semibold text-navy-900">
+            Sterling &amp; Associates
           </span>
           <button
             onClick={() => setMobileOpen(false)}
@@ -127,14 +120,14 @@ export default function Header() {
           </button>
         </div>
 
-        <div className="flex flex-col h-[calc(100%-5rem)] justify-between overflow-y-auto">
+        <div className="flex h-[calc(100%-5rem)] flex-col justify-between overflow-y-auto">
           <nav className="flex flex-col px-6 py-4">
             {NAV_LINKS.map((link) => (
-              <Link
+              <a
                 key={link.href}
                 href={link.href}
                 onClick={() => setMobileOpen(false)}
-                className="flex items-center justify-between py-5 border-b border-black/5 text-lg font-medium text-navy-900"
+                className="flex items-center justify-between border-b border-black/5 py-5 text-lg font-medium text-navy-900"
               >
                 {link.label}
                 <HugeiconsIcon
@@ -142,25 +135,25 @@ export default function Header() {
                   size={20}
                   className="-rotate-90 text-ink-muted"
                 />
-              </Link>
+              </a>
             ))}
           </nav>
 
-          <div className="px-6 py-6 border-t border-black/5 space-y-3">
+          <div className="space-y-3 border-t border-black/5 px-6 py-6">
             <a
-              href="tel:+18005551234"
-              className="flex items-center justify-center gap-2 text-navy-900 font-medium py-3"
+              href={PHONE_HREF}
+              className="flex items-center justify-center gap-2 py-3 font-medium text-navy-900"
             >
               <HugeiconsIcon icon={Call02Icon} size={18} />
-              (800) 555-1234
+              {PHONE_DISPLAY}
             </a>
-            <Link
-              href="/contact"
+            <a
+              href="#contact"
               onClick={() => setMobileOpen(false)}
-              className="block text-center bg-navy-900 text-white px-5 py-3.5 rounded-full font-medium"
+              className="block rounded-full border border-navy-900 bg-navy-900 px-5 py-3.5 text-center font-medium text-white"
             >
               Book a Consultation
-            </Link>
+            </a>
           </div>
         </div>
       </div>

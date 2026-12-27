@@ -1,23 +1,99 @@
 @import "tailwindcss";
 
-@theme {
-  --font-bricolage: "Bricolage Grotesque", sans-serif;
+:root {
+  /* Brand accent. The Zee Web Studio preview customiser overrides
+     --brand (see components/PreviewBranding.tsx); every gold utility
+     below reads from it, so one variable recolours the whole site. */
+  --brand: #b8935f;
+}
+
+@theme inline {
+  /* Body/UI sans and heading serif, loaded in app/layout.tsx */
+  --font-sans: var(--font-body);
+  --font-serif: var(--font-heading);
 
   --color-navy-950: #0a1428;
   --color-navy-900: #0f1e3d;
   --color-navy-800: #16294f;
   --color-navy-700: #1f3763;
 
-  --color-gold-600: #a67c3d;
-  --color-gold-500: #b8935f;
-  --color-gold-400: #cba876;
+  --color-gold-600: color-mix(in srgb, var(--brand) 80%, black);
+  --color-gold-500: var(--brand);
+  --color-gold-400: color-mix(in srgb, var(--brand) 82%, white);
 
   --color-ink: #1a1a1a;
   --color-ink-muted: #4a4a4a;
 }
 
+/* Mobile overflow guard: nothing may widen the page sideways.
+   `clip` avoids creating a scroll container, so sticky and fixed
+   elements keep working. */
+html,
+body {
+  overflow-x: clip;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
 body {
   background: #ffffff;
   color: var(--color-ink);
-  font-family: var(--font-bricolage);
+  font-family: var(--font-body), Arial, Helvetica, sans-serif;
+}
+
+/* Grid and flex children may shrink below their content size instead
+   of forcing the row wider than a small phone screen. */
+.grid > *,
+.flex > * {
+  min-width: 0;
+}
+
+img,
+video {
+  max-width: 100%;
+}
+
+/* Headings use Source Serif 4 site wide; weight and size still come
+   from the Tailwind classes on each heading. */
+h1,
+h2,
+h3,
+h4,
+h5,
+h6 {
+  font-family: var(--font-heading), Georgia, "Times New Roman", serif;
+  letter-spacing: -0.01em;
+  overflow-wrap: break-word;
+}
+
+/* Scroll reveal for cards, images and containers only
+   (components/Reveal.tsx). Headings and body text are never animated.
+   Translate and opacity only, so there is no layout shift. */
+.reveal {
+  opacity: 0;
+  transform: translateY(26px);
+  transition:
+    opacity 0.7s ease,
+    transform 0.7s cubic-bezier(0.22, 0.61, 0.36, 1);
+  transition-delay: var(--reveal-delay, 0ms);
+  will-change: opacity, transform;
+}
+
+.reveal.is-visible {
+  opacity: 1;
+  transform: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  .reveal {
+    opacity: 1;
+    transform: none;
+    transition: none;
+  }
 }

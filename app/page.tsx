@@ -6,7 +6,9 @@ import About from "@/components/About";
 import Attorneys from "@/components/Attorneys";
 import Testimonials from "@/components/Testimonials";
 import CTABanner from "@/components/CtaBanner";
+import Contact from "@/components/Contact";
 import Footer from "@/components/Footer";
+import WhatsAppButton from "@/components/WhatsAppButton";
 
 export default function Home() {
   return (
@@ -19,7 +21,9 @@ export default function Home() {
       <Attorneys />
       <Testimonials />
       <CTABanner />
+      <Contact />
       <Footer />
+      <WhatsAppButton />
     </main>
   );
 }

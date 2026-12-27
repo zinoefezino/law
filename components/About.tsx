@@ -1,56 +1,60 @@
 import Image from "next/image";
 import { HugeiconsIcon } from "@hugeicons/react";
 import { CheckmarkCircle02Icon } from "@hugeicons/core-free-icons";
+import Reveal from "./Reveal";
 
 const REASONS = [
   {
-    title: "Decades of Combined Experience",
+    title: "Local knowledge that matters",
     description:
-      "Our attorneys bring over 25 years of courtroom and negotiation experience to every case.",
+      "We work with Delta State land records, courts and registries every week, so we know the process and where delays usually come from.",
   },
   {
-    title: "Personalized Attention",
+    title: "You speak with your attorney",
     description:
-      "You'll work directly with your attorney never passed off to a paralegal or call center.",
+      "The attorney handling your matter is the person who updates you, on the phone or on WhatsApp, not a call centre.",
   },
   {
-    title: "Proven Track Record",
+    title: "Fees agreed before we start",
     description:
-      "A history of favorable outcomes and settlements across a wide range of practice areas.",
+      "You will know what a matter will cost before we begin, and we will tell you early if anything is likely to change that.",
   },
   {
-    title: "Clear, Honest Communication",
+    title: "Plain language, always",
     description:
-      "We explain your options in plain language and keep you informed at every stage.",
+      "We explain your options and the likely outcome in words you can act on, and we keep you informed at every stage.",
   },
 ];
 
 export default function About() {
   return (
-    <section className="py-20 md:py-28 px-6 bg-navy-950/2">
-      <div className="max-w-7xl mx-auto grid grid-cols-1 lg:grid-cols-2 gap-14 lg:gap-20 items-center">
-        <div className="relative aspect-4/5 rounded-2xl overflow-hidden">
-          <Image
-            src="/team.jpg"
-            alt="Sterling & Associates team"
-            fill
-            sizes="(max-width: 1024px) 100vw, 50vw"
-            loading="lazy"
-            className="object-cover"
-          />
-        </div>
+    <section id="about" className="scroll-mt-24 bg-navy-950/[0.02] px-6 py-20 md:py-28">
+      <div className="mx-auto grid max-w-7xl grid-cols-1 items-center gap-14 lg:grid-cols-2 lg:gap-20">
+        <Reveal>
+          <div className="relative aspect-[4/5] overflow-hidden rounded-2xl sm:aspect-[4/3] lg:aspect-[4/5]">
+            <Image
+              src="/team.jpg"
+              alt="The Sterling & Associates team at work"
+              width={1200}
+              height={1500}
+              sizes="(max-width: 1024px) 100vw, 50vw"
+              quality={70}
+              loading="lazy"
+              className="h-full w-full object-cover"
+            />
+          </div>
+        </Reveal>
 
         <div>
-          <p className="text-gold-600 font-medium uppercase tracking-wide text-sm mb-3">
-            Why Choose Us
-          </p>
-          <h2 className="text-3xl md:text-4xl font-semibold text-navy-900 mb-5">
-            Legal Representation You Can Trust
+          <h2 className="mb-5 text-3xl font-semibold text-navy-900 md:text-4xl">
+            A Warri law firm clients can actually reach
           </h2>
-          <p className="text-ink-muted text-lg leading-relaxed mb-10">
-            For over two decades, Sterling &amp; Associates has stood beside
-            clients through their most challenging legal matters combining deep
-            expertise with a genuine commitment to every case we take on.
+          <p className="mb-10 text-lg leading-relaxed text-ink-muted">
+            Sterling &amp; Associates is a small firm in Warri, Delta
+            State, built for the legal issues people and businesses here
+            face most: land documents, company registration, family
+            matters, tenancy disputes and money owed. Small means your
+            matter gets attention, not a queue number.
           </p>
 
           <div className="space-y-6">
@@ -59,13 +63,13 @@ export default function About() {
                 <HugeiconsIcon
                   icon={CheckmarkCircle02Icon}
                   size={22}
-                  className="text-gold-600 shrink-0 mt-1"
+                  className="mt-1 shrink-0 text-gold-600"
                 />
                 <div>
-                  <h3 className="font-semibold text-navy-900 mb-1">
+                  <h3 className="mb-1 font-semibold text-navy-900">
                     {reason.title}
                   </h3>
-                  <p className="text-ink-muted leading-relaxed">
+                  <p className="leading-relaxed text-ink-muted">
                     {reason.description}
                   </p>
                 </div>

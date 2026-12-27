@@ -1,98 +1,81 @@
 import Image from "next/image";
-import { HugeiconsIcon } from "@hugeicons/react";
-import { Linkedin01Icon, Mail01Icon } from "@hugeicons/core-free-icons";
+import Reveal from "./Reveal";
 
+/* Sample team shown on this concept site. */
 const ATTORNEYS = [
   {
-    name: "Margaret Sterling",
-    title: "Founding Partner",
-    specialty: "Corporate & Business Law",
+    name: "Barr. Ngozi Eze",
+    title: "Managing Partner",
+    specialty: "Land and Property",
     image: "/lawyer1.jpg",
+    width: 800,
+    height: 1067,
   },
   {
-    name: "David Chen",
-    title: "Senior Partner",
-    specialty: "Personal Injury",
-    image: "/lawyer2.jpg",
-  },
-  {
-    name: "Amara Okafor",
+    name: "Barr. Tega Ovwigho",
     title: "Partner",
-    specialty: "Family Law",
-    image: "/lawyer3.jpg",
+    specialty: "Company Registration and Contracts",
+    image: "/lawyer2.jpg",
+    width: 800,
+    height: 1067,
   },
   {
-    name: "James Whitfield",
-    title: "Associate Attorney",
-    specialty: "Criminal Defense",
+    name: "Barr. Ibrahim Musa",
+    title: "Senior Associate",
+    specialty: "Debt Recovery",
     image: "/lawyer4.jpg",
+    width: 800,
+    height: 1067,
+  },
+  {
+    name: "Barr. Segun Adeyemi",
+    title: "Associate",
+    specialty: "Family Law and Tenancy Matters",
+    image: "/lawyer3.jpg",
+    width: 800,
+    height: 1067,
   },
 ];
 
 export default function Attorneys() {
   return (
-    <section className="py-20 md:py-28 px-6">
-      <div className="max-w-7xl mx-auto">
-        <div className="max-w-2xl mb-14">
-          <p className="text-gold-600 font-medium uppercase tracking-wide text-sm mb-3">
-            Our Team
-          </p>
-          <h2 className="text-3xl md:text-4xl font-semibold text-navy-900 mb-4">
+    <section id="attorneys" className="scroll-mt-24 px-6 py-20 md:py-28">
+      <div className="mx-auto max-w-7xl">
+        <div className="mb-14 max-w-2xl">
+          <h2 className="mb-4 text-3xl font-semibold text-navy-900 md:text-4xl">
             Meet Our Attorneys
           </h2>
-          <p className="text-ink-muted text-lg leading-relaxed">
-            A team of dedicated legal professionals committed to achieving the
-            best possible outcome for every client.
+          <p className="text-lg leading-relaxed text-ink-muted">
+            Four attorneys covering the matters our clients bring most.
+            Sample team shown for illustration.
           </p>
         </div>
 
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-8">
-          {ATTORNEYS.map((attorney) => (
-            <div key={attorney.name} className="group">
-              <div className="relative aspect-3/4 rounded-2xl overflow-hidden mb-5">
-                <Image
-                  src={attorney.image}
-                  alt={attorney.name}
-                  fill
-                  sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 25vw"
-                  loading="lazy"
-                  className="object-cover grayscale group-hover:grayscale-0 transition-all duration-500"
-                />
-                <div className="absolute inset-0 bg-linear-to-t from-navy-950/60 via-transparent to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300" />
-                <div className="absolute bottom-4 left-4 flex gap-2 opacity-0 group-hover:opacity-100 transition-opacity duration-300">
-                  <a
-                    href="#"
-                    aria-label={`${attorney.name} on LinkedIn`}
-                    className="w-9 h-9 rounded-full bg-white flex items-center justify-center"
-                  >
-                    <HugeiconsIcon
-                      icon={Linkedin01Icon}
-                      size={16}
-                      className="text-navy-900"
-                    />
-                  </a>
-
-                  <a
-                    href="#"
-                    aria-label={`Email ${attorney.name}`}
-                    className="w-9 h-9 rounded-full bg-white flex items-center justify-center"
-                  >
-                    <HugeiconsIcon
-                      icon={Mail01Icon}
-                      size={16}
-                      className="text-navy-900"
-                    />
-                  </a>
+        <div className="grid grid-cols-1 gap-8 sm:grid-cols-2 lg:grid-cols-4">
+          {ATTORNEYS.map((attorney, index) => (
+            <Reveal key={attorney.name} delay={index * 80}>
+              <div className="group">
+                <div className="relative mb-5 aspect-[3/4] overflow-hidden rounded-2xl">
+                  <Image
+                    src={attorney.image}
+                    alt={attorney.name}
+                    width={attorney.width}
+                    height={attorney.height}
+                    sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 25vw"
+                    quality={65}
+                    loading="lazy"
+                    className="h-full w-full object-cover grayscale transition-all duration-500 group-hover:grayscale-0"
+                  />
                 </div>
+                <h3 className="text-lg font-semibold text-navy-900">
+                  {attorney.name}
+                </h3>
+                <p className="mb-1 text-sm font-medium text-gold-600">
+                  {attorney.title}
+                </p>
+                <p className="text-sm text-ink-muted">{attorney.specialty}</p>
               </div>
-              <h3 className="font-semibold text-navy-900 text-lg">
-                {attorney.name}
-              </h3>
-              <p className="text-gold-600 text-sm font-medium mb-1">
-                {attorney.title}
-              </p>
-              <p className="text-ink-muted text-sm">{attorney.specialty}</p>
-            </div>
+            </Reveal>
           ))}
         </div>
       </div>

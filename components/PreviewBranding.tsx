@@ -39,9 +39,7 @@
  *     zeewebstudio.com can answer with the current branding.
  */
 
-// ─────────────────────────────────────────────────────────────────────
 // CONFIG: edit these three lines for THIS concept site, then deploy.
-// ─────────────────────────────────────────────────────────────────────
 const CONFIG = {
   // The business name exactly as it appears on this site today.
   // Add variants if the site uses more than one form, e.g.
@@ -54,7 +52,6 @@ const CONFIG = {
   // to the visitor's chosen colour in the preview.
   accentColor: "#b8935f",
 };
-// ─────────────────────────────────────────────────────────────────────
 
 import { useEffect } from "react";
 

@@ -3,7 +3,7 @@
 import { useEffect, useRef, type CSSProperties, type ReactNode } from "react";
 
 /**
- * Reveal — gentle scroll-in animation for cards, images and
+ * Reveal: gentle scroll-in animation for cards, images and
  * containers. Text and headings are never wrapped in this; they stay
  * still and readable. Animates once when the container enters the
  * viewport. The matching `.reveal` styles live in app/globals.css

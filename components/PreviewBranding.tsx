@@ -1,12 +1,12 @@
 "use client";
 
 /**
- * PreviewBranding — drop-in for each Zee Web Studio concept/sample site
+ * PreviewBranding: drop-in for each Zee Web Studio concept/sample site
  * (school, solar, gym, hotel, law). Lets zeewebstudio.com rebrand this live
  * site inside its preview frame: business name, city and brand colour
  * change on the real website, with no reload.
  *
- * SETUP (per concept site — 3 steps, see README.md):
+ * SETUP (per concept site, 3 steps, see README.md):
  *   1. Copy this file into the project (e.g. components/PreviewBranding.tsx)
  *   2. Edit the CONFIG below: your site's original business name and
  *      original accent colour.
@@ -40,16 +40,16 @@
  */
 
 // ─────────────────────────────────────────────────────────────────────
-// CONFIG — edit these three lines for THIS concept site, then deploy.
+// CONFIG: edit these three lines for THIS concept site, then deploy.
 // ─────────────────────────────────────────────────────────────────────
 const CONFIG = {
   // The business name exactly as it appears on this site today.
   // Add variants if the site uses more than one form, e.g.
-  // ["Forge Gym", "Forge"] — longest first.
+  // ["Forge Gym", "Forge"], longest first.
   originalNames: ["Sterling & Associates"],
   // The city exactly as it appears on this site today ("" if none).
   originalCity: "Warri",
-  // This site's main accent colour today, as hex — the colour used for
+  // This site's main accent colour today, as hex, the colour used for
   // buttons, highlights and accent headings. Elements using it switch
   // to the visitor's chosen colour in the preview.
   accentColor: "#b8935f",

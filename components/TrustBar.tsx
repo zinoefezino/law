@@ -74,12 +74,8 @@ export default function TrustBar() {
             {STEPS.map((step) => (
               <div
                 key={step.title}
-                className="grid grid-cols-[2rem_1fr] gap-2 border-b border-black/10 py-5 sm:grid-cols-[3rem_1fr]"
+                className="border-b border-black/10 py-5"
               >
-                <span
-                  aria-hidden="true"
-                  className="mt-3 h-px w-6 bg-gold-500 sm:w-8"
-                />
                 <div>
                   <h3 className="mb-1 text-lg font-semibold text-navy-900">
                     {step.title}
@@ -106,7 +102,7 @@ export default function TrustBar() {
             </a>
             <a
               href={PHONE_HREF}
-              className="flex items-center gap-2 font-medium text-navy-900 underline decoration-gold-500 decoration-2 underline-offset-4 hover:text-gold-600"
+              className="flex items-center gap-2 font-medium text-navy-900 underline decoration-black/20 decoration-1 underline-offset-4 hover:text-gold-600"
             >
               <HugeiconsIcon
                 icon={Call02Icon}

@@ -88,7 +88,7 @@ export default function Attorneys() {
                     flipped ? "lg:order-1 lg:col-start-2" : "lg:col-start-8"
                   }`}
                 >
-                  <h3 className="text-4xl leading-tight font-semibold text-navy-900 md:text-5xl">
+                  <h3 className="text-3xl leading-tight font-semibold text-navy-900 md:text-4xl">
                     {attorney.name}
                   </h3>
                   <p className="mt-4 font-semibold text-gold-600">

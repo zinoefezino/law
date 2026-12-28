@@ -61,7 +61,7 @@ export default function About() {
             matters, tenancy disputes and money owed. Small means your
             matter gets attention, not a queue number.
           </p>
-          <p className="mb-10 border-l-2 border-gold-500 pl-4 leading-relaxed text-ink-muted">
+          <p className="mb-10 leading-relaxed text-ink-muted">
             150+ client matters handled, including 80+
             CAC registrations and 60+ property transactions, by a team
             of four attorneys.
@@ -70,8 +70,7 @@ export default function About() {
           <div className="grid grid-cols-1 gap-x-10 gap-y-8 sm:grid-cols-2">
             {REASONS.map((reason) => (
               <div key={reason.title} className="border-t border-black/10 pt-5">
-                <span aria-hidden="true" className="block h-0.5 w-8 bg-gold-500" />
-                <h3 className="mt-3 mb-1 font-semibold text-navy-900">
+                                <h3 className="mb-1 font-semibold text-navy-900">
                   {reason.title}
                 </h3>
                 <p className="leading-relaxed text-ink-muted">

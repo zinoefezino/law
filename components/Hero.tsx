@@ -27,7 +27,7 @@ export default function Hero() {
 
       <div className="relative z-10 mx-auto w-full max-w-7xl px-6 py-28 md:py-36">
         <div className="max-w-2xl">
-          <h1 className="text-5xl leading-[1.05] font-semibold text-white md:text-6xl lg:text-7xl">
+          <h1 className="text-4xl leading-[1.08] font-semibold text-white md:text-5xl lg:text-6xl">
             Clear legal help, close to home.
           </h1>
           <p className="mt-7 max-w-lg text-lg leading-relaxed text-white/80 md:text-xl">

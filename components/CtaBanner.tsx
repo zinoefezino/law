@@ -25,7 +25,7 @@ export default function CTABanner() {
       <div className="absolute inset-0 bg-linear-to-r from-navy-950/94 via-navy-950/78 to-navy-950/38" />
 
       <div className="relative mx-auto max-w-7xl px-6 py-24 md:py-32">
-        <h2 className="max-w-2xl text-4xl leading-tight font-semibold text-white md:text-5xl">
+        <h2 className="max-w-2xl text-3xl leading-tight font-semibold text-white md:text-4xl">
           Not sure where you stand legally?
         </h2>
         <p className="mt-5 max-w-xl text-lg leading-relaxed text-white/80">

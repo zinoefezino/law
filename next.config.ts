@@ -11,6 +11,7 @@ const nextConfig: NextConfig = {
     qualities: [60, 65, 70, 75],
     deviceSizes: [360, 480, 640, 828, 1080, 1280, 1600, 1920],
     imageSizes: [256, 384, 512, 640, 828, 1080, 1200],
+    remotePatterns: [{ protocol: "https", hostname: "images.pexels.com" }],
   },
 };
 

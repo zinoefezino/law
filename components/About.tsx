@@ -39,7 +39,7 @@ export default function About() {
         <Reveal>
           <div className="group relative aspect-[4/3] overflow-hidden rounded-2xl lg:aspect-[4/5]">
             <Image
-              src="/team.jpg"
+              src="https://images.pexels.com/photos/8547341/pexels-photo-8547341.jpeg?auto=compress&cs=tinysrgb&w=1600"
               alt="The Sterling & Associates team at work"
               fill
               sizes="(max-width: 1024px) 100vw, 50vw"

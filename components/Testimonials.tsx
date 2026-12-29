@@ -69,6 +69,10 @@ export default function Testimonials() {
             </Reveal>
           ))}
         </div>
+
+        <p className="mt-6 text-xs text-white/50">
+          Sample testimonials shown to demonstrate this website design.
+        </p>
       </div>
     </section>
   );

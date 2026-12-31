@@ -11,6 +11,7 @@ import {
   PHONE_HREF,
   whatsappLink,
 } from "./site";
+import CurrentYear from "./CurrentYear";
 
 const NAV_LINKS = [
   { label: "Home", href: "#home" },
@@ -114,7 +115,7 @@ export default function Footer() {
 
       <div className="mx-auto mt-16 flex max-w-7xl flex-col items-center justify-between gap-4 border-t border-white/15 px-6 pt-6 pb-10 text-xs text-white/60 md:flex-row">
         <p>
-          © {new Date().getFullYear()} Sterling &amp; Associates. All rights
+          © <CurrentYear /> Sterling &amp; Associates. All rights
           reserved.
         </p>
         <p>
